@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Be My Valentine 💖</title>
+
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+        font-family: 'Comic Sans MS', cursive, sans-serif;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        overflow: hidden;
+    }
+
+    .container {
+        background: rgba(255,255,255,0.9);
+        padding: 30px 20px;
+        border-radius: 25px;
+        text-align: center;
+        width: 90%;
+        max-width: 400px;
+        z-index: 2;
+    }
+
+    h1 {
+        color: #e6005c;
+        margin-bottom: 10px;
+    }
+
+    p {
+        margin-bottom: 25px;
+        color: #444;
+    }
+
+    #yesBtn, #noBtn {
+        padding: 14px 26px;
+        font-size: 18px;
+        border: none;
+        border-radius: 30px;
+        cursor: pointer;
+    }
+
+    #yesBtn {
+        background: #ff4d6d;
+        color: white;
+        margin-right: 20px;
+    }
+
+    #noBtn {
+        background: #ccc;
+        color: #333;
+        position: fixed;
+        transition: left 0.15s ease, top 0.15s ease;
+    }
+
+    /* hearts */
+    .heart {
+        position: absolute;
+        color: rgba(255,0,90,0.4);
+        font-size: 22px;
+        animation: fall 6s linear infinite;
+    }
+
+    @keyframes fall {
+        from { transform: translateY(-10vh); }
+        to { transform: translateY(110vh); }
+    }
+</style>
+</head>
+
+<body>
+
+<div class="heart" style="left:20%">❤</div>
+<div class="heart" style="left:50%">❤</div>
+<div class="heart" style="left:80%">❤</div>
+
+<div class="container">
+    <h1>Will you be my Valentine? 💘</h1>
+    <p>Soch le dhyaan se 😏</p>
+
+    <button id="yesBtn">Yes 💖</button>
+    <button id="noBtn">No 💔</button>
+</div>
+
+<script>
+const noBtn = document.getElementById("noBtn");
+const yesBtn = document.getElementById("yesBtn");
+
+// place NO initially
+moveNo();
+
+function moveNo() {
+    const padding = 20;
+    const rect = noBtn.getBoundingClientRect();
+
+    const maxX = window.innerWidth - rect.width - padding;
+    const maxY = window.innerHeight - rect.height - padding;
+
+    noBtn.style.left = Math.random() * maxX + "px";
+    noBtn.style.top  = Math.random() * maxY + "px";
+}
+
+// NO runs away
+noBtn.addEventListener("mouseenter", moveNo);
+noBtn.addEventListener("touchstart", moveNo);
+
+// YES WORKS PROPERLY 🔥
+yesBtn.addEventListener("click", () => {
+    document.body.innerHTML = `
+        <div style="
+            height:100vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            text-align:center;
+            background: linear-gradient(135deg,#ff9a9e,#fad0c4);
+            font-family:'Comic Sans MS', cursive;">
+            <h1 style="color:#e6005c;font-size:40px;">
+                YESSSS 💖🥳<br>
+                Ab toh Valentine fix hai 😌
+                ANJALI 💝
+
+
+
+                
+            </h1>
+        </div>
+    `;
+});
+</script>
+
+</body>
+</html>
